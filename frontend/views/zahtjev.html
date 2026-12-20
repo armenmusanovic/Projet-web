@@ -2,6 +2,8 @@
   <h1>Zahtjev za ponudu</h1>
   <p class="uvod">Odaberite proizvod, vrstu kamena i dimenzije, dodajte u listu i pošaljite upit.</p>
 
+  <div id="vrijeme" class="vrijeme">Učitavam prognozu...</div>
+
   <form id="forma-stavka">
     <label>Proizvod
       <select id="proizvod" required>
@@ -18,11 +20,6 @@
     <label>Vrsta kamena
       <select id="kamen" required>
         <option value="">Odaberi</option>
-        <option>Granit</option>
-        <option>Crni granit</option>
-        <option>Mramor</option>
-        <option>Krečnjak</option>
-        <option>Pješčenjak</option>
       </select>
     </label>
 
@@ -47,4 +44,7 @@
     <label>Telefon <input type="tel" id="telefon" required></label>
     <button type="submit">Pošalji upit</button>
   </form>
+
+  <h2>Vaši zahtjevi</h2>
+  <div id="moji-zahtjevi">Učitavam...</div>
 </div>
