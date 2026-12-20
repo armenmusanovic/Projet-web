@@ -8,4 +8,5 @@ return [
 
     'weather_api_key' => '',
     'weather_city' => 'Kiseljak,BA',
+     'jwt_secret' => '',
 ];
