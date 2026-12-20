@@ -80,5 +80,4 @@ Ai helped me with FlightPHP, services, routes, OpenAPI/Swagger and the weather A
 
 ### What I changed or checked myself
 - I verified in `git status` that `config.php`, `vendor/` and the logs are not committed. That check also showed that `request_items.php` was still the old unprotected version, which I then replaced and re-tested (401 without a token).
-- I regenerated the OpenWeatherMap key after it was pasted into a chat by mistake.
 - I can explain: how a JWT is built and verified, why the role is read from the token and not from the request body, why `user_id` of a new request comes from the token, and why the frontend builds elements with `textContent` instead of `innerHTML`.
