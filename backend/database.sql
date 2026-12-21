@@ -99,3 +99,6 @@ INSERT INTO request_items (request_id, stone_type_id, product, length_cm, width_
 INSERT INTO reviews (user_id, rating, comment) VALUES
 (2, 5, 'Odličan rad i brza isporuka.'),
 (3, 4, 'Vrlo zadovoljna, preporuka.');
+-- Test accounts for Milestone 4 (admin: Admin123!, user: Korisnik123!)
+UPDATE users SET password_hash = '$2y$10$JRUyBjHIHvaJToXUIZSZ5O5/5XmBkDvyvd5bi4SntnFmb2LoSuPUm' WHERE email = 'admin@klesarstvo.ba';
+UPDATE users SET password_hash = '$2y$10$eBlHtKuF1A7eaNatBqZCMOVH7RWUZeQBGNPvLRfBRNjvGtIwKzCVm' WHERE email = 'user@klesarstvo.ba';

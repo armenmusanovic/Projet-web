@@ -65,3 +65,19 @@ Ai helped me with FlightPHP, services, routes, OpenAPI/Swagger and the weather A
 2. **Problem:** The first `docs.php` did not load the `OpenApiInfo` class, so the generator skipped it and returned 500.
    **How I noticed:** I temporarily printed the error message: "Skipping unknown \OpenApiInfo".
    **Fix:** The route now loads all files from `backend/openapi/` and scans only that folder.
+
+## Milestone 4: authentication, authorization, middleware, logging, connected frontend
+
+### How AI was used
+- Designed and wrote the JWT login and registration (AuthService, routes/auth.php), AuthMiddleware (401 and 403), RequestLogger, ErrorHandler and Logger, the access rules for each route, the frontend `api()` function, the router guards, and a generic admin panel for all six entities.
+- I tested every part myself: PowerShell requests for 401, 403 and 200 (user and admin), log files, and a manual walkthrough in the browser (register, send a request, weather box, admin CRUD, forced 401 with a damaged token).
+
+### Where AI was wrong
+1. **Wrong expected result in a test.** AI told me that after registering two accounts the user list should show "6 or more" users. The correct number was 5 (3 sample users + 2 new). The code was fine, the expected value was wrong. I checked by counting the rows in the database.
+2. **Code failed without a clear message.** The AI-written token code read `jwt_secret` from the config without checking that it exists. Registration returned a generic 500, and only `error.log` showed `Undefined array key "jwt_secret"`. The cause was a missing config value, which I added. The code should have checked and reported the missing key itself.
+3. **Test accounts would not work for the reviewer.** AI first told me to create the admin by registering through the API and changing the role in phpMyAdmin. Those accounts would not exist after importing `database.sql`, because the sample users there have placeholder password hashes. I noticed this while writing the README. We added real hashes to `database.sql` instead.
+4. **Wrong phpMyAdmin address and one incomplete answer.** AI suggested `localhost/phpmyadmin`, which returned 404 on my XAMPP, so I opened phpMyAdmin from the XAMPP control panel. One long answer with the frontend files was also cut off in the middle of `script.js`, so I did not get all the files at once and had to ask again (the missing files `api.js`, `admin.js` and `router.js` caused the weather box to stay on "loading").
+
+### What I changed or checked myself
+- I verified in `git status` that `config.php`, `vendor/` and the logs are not committed. That check also showed that `request_items.php` was still the old unprotected version, which I then replaced and re-tested (401 without a token).
+- I can explain: how a JWT is built and verified, why the role is read from the token and not from the request body, why `user_id` of a new request comes from the token, and why the frontend builds elements with `textContent` instead of `innerHTML`.

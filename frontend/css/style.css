@@ -214,3 +214,46 @@ footer { background: var(--bg2); border-top: 1px solid var(--linija); padding: 5
 .galerija { max-width: 1100px; margin-left: auto; margin-right: auto; justify-items: center; }
 .galerija figure, .galerija img { width: 100%; }
 .galerija figcaption { text-align: center; }
+/* ---------- M4: PORUKE, KARTICE, TABLICE ---------- */
+#poruka {
+  display: none;
+  position: fixed;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  max-width: 90%;
+  padding: 12px 24px;
+  background: var(--bg2);
+  border: 1px solid var(--akcent);
+  color: var(--tekst);
+}
+#poruka.prikazi { display: block; }
+#poruka.greska { border-color: #b4574f; }
+
+.stranica.siroka { max-width: 1100px; }
+
+.mreza { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; }
+.karta { background: var(--bg2); border: 1px solid var(--linija); }
+.karta img { display: block; width: 100%; height: 220px; object-fit: cover; }
+.karta .bez-slike { height: 220px; display: grid; place-items: center; color: var(--tekst2); background: var(--bg); }
+.karta h3 { font-size: 20px; padding: 16px 16px 4px; }
+.karta p { margin: 0; padding: 0 16px 18px; color: var(--tekst2); font-size: 15px; }
+.oznaka { display: block; padding: 0 16px; color: var(--akcent); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+
+.vrijeme { display: flex; align-items: center; gap: 12px; padding: 12px 16px; margin-bottom: 30px; max-width: 520px; background: var(--bg2); border: 1px solid var(--linija); }
+.vrijeme .savjet { color: var(--akcent); font-size: 14px; }
+
+.zahtjev-kartica { padding: 16px 20px; margin-bottom: 16px; max-width: 520px; background: var(--bg2); border: 1px solid var(--linija); }
+.zahtjev-kartica h3 { font-size: 18px; }
+.zahtjev-kartica .oznaka { padding: 0; margin: 4px 0 8px; }
+.zahtjev-kartica ul { margin: 0; padding-left: 18px; color: var(--tekst2); }
+
+.tabovi { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.tabovi button.aktivna { background: var(--akcent); color: var(--bg); }
+
+.tablica-omot { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--linija); text-align: left; vertical-align: top; }
+th { color: var(--akcent); font-weight: 500; text-transform: uppercase; font-size: 12px; letter-spacing: 1px; }
+td button { padding: 4px 10px; font-size: 11px; margin: 0 6px 4px 0; }

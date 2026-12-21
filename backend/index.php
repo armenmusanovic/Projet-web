@@ -1,6 +1,12 @@
 <?php
 require __DIR__ . '/vendor/autoload.php';
 require __DIR__ . '/routes/helpers.php';
+require __DIR__ . '/middleware/RequestLogger.php';
+
+RequestLogger::register();
+ErrorHandler::register();
+
+require __DIR__ . '/routes/auth.php';
 require __DIR__ . '/routes/stone_types.php';
 require __DIR__ . '/routes/works.php';
 require __DIR__ . '/routes/users.php';
